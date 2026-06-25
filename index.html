@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshMart — Freshness You Deserve | Online Grocery Store, Delhi</title>
+  <meta name="description" content="FreshMart is Delhi's premium online grocery mart. Fresh fruits, vegetables, dairy, snacks and more delivered to your doorstep in 30–60 minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ================================================
+       TOKENS & RESET
+       ================================================ */
+    :root {
+      --g1: #28a745;
+      --g2: #1e7e34;
+      --g3: #155724;
+      --gl: #e8f5e9;
+      --gm: #c8e6c9;
+      --white: #ffffff;
+      --bg: #f6fbf6;
+      --bg2: #eef7ee;
+      --dark: #0d1f0d;
+      --text: #1a2e1a;
+      --med: #495057;
+      --light: #6c757d;
+      --border: #d4edda;
+      --star: #ffc107;
+      --danger: #dc3545;
+      --orange: #f57c00;
+      --r: 10px;
+      --rl: 18px;
+      --rxl: 26px;
+      --rf: 999px;
+      --sh: 0 2px 12px rgba(40,167,69,.12);
+      --shd: 0 8px 32px rgba(40,167,69,.18);
+      --t: all .28s cubic-bezier(.4,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    img  { max-width: 100%; height: auto; display: block; }
+    a    { text-decoration: none; color: inherit; }
+    ul   { list-style: none; }
+    input, button, select { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* ---- Utilities ---- */
+    .container  { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    .sec        { padding: 72px 0; }
+    .sec-alt    { padding: 72px 0; background: var(--bg2); }
+    .tc         { text-align: center; }
+    .green      { color: var(--g1); }
+    .flex       { display: flex; align-items: center; }
+    .between    { display: flex; align-items: center; justify-content: space-between; }
+
+    /* Section heading */
+    .sh         { margin-bottom: 38px; }
+    .sh h2      { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; }
+    .sh p       { color: var(--light); margin-top: 7px; font-size: .95rem; }
+    .sh-line    { display: flex; align-items: center; gap: 12px; }
+    .sh-line::after { content:''; flex:1; height:2px; background: linear-gradient(90deg, var(--g1), transparent); border-radius: 2px; }
+    .va         { font-weight: 600; color: var(--g1); font-size: .88rem; display:flex; align-items:center; gap:5px; transition: var(--t); }
+    .va:hover   { gap: 9px; }
+
+    /* Pill badge */
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: var(--gl); border: 1px solid var(--gm); color: var(--g2); font-size: .75rem; font-weight: 700; padding: 5px 14px; border-radius: var(--rf); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 26px; border-radius: var(--rf); font-size: .9rem; font-weight: 600; transition: var(--t); cursor: pointer; border: 2px solid transparent; }
+    .btn-g  { background: var(--g1); color: var(--white); }
+    .btn-g:hover { background: var(--g2); box-shadow: var(--shd); transform: translateY(-2px); }
+    .btn-o  { background: transparent; color: var(--g1); border-color: var(--g1); }
+    .btn-o:hover { background: var(--g1); color: var(--white); }
+    .btn-w  { background: var(--white); color: var(--g1); }
+    .btn-w:hover { background: var(--gl); }
+    .btn-lg { padding: 14px 32px; font-size: .98rem; }
+    .btn-sm { padding: 7px 16px; font-size: .8rem; }
+    .btn-blk { width: 100%; }
+
+    /* Stars */
+    .stars { color: var(--star); font-size: .75rem; }
+
+    /* Scroll animations */
+    .anim { opacity: 0; transform: translateY(28px); transition: opacity .55s ease, transform .55s ease; }
+    .anim.vis { opacity: 1; transform: none; }
+
+    /* ================================================
+       TOP BAR
+       ================================================ */
+    .topbar { background: var(--g3); color: #b8dfc4; font-size: .76rem; padding: 7px 0; }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar a { color: #b8dfc4; transition: var(--t); }
+    .topbar a:hover { color: #fff; }
+    .tbl, .tbr { display: flex; align-items: center; gap: 16px; }
+    .tbl i, .tbr i { margin-right: 4px; }
+
+    /* ================================================
+       HEADER
+       ================================================ */
+    #hdr {
+      background: var(--white);
+      position: sticky; top: 0; z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      transition: box-shadow .3s;
+    }
+    #hdr.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.12); }
+
+    .hdr-main { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 0; }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .logo-ico { width: 46px; height: 46px; background: linear-gradient(135deg, var(--g1), var(--g2)); border-radius: 13px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.25rem; box-shadow: var(--sh); }
+    .logo-txt .brand  { font-size: 1.28rem; font-weight: 800; color: var(--g2); letter-spacing:-.5px; }
+    .logo-txt .tag    { font-size: .66rem; color: var(--light); font-weight: 400; }
+
+    .srch { flex: 1; max-width: 480px; }
+    .srch-form { display:flex; border:2px solid var(--border); border-radius: var(--rf); overflow:hidden; transition: var(--t); }
+    .srch-form:focus-within { border-color: var(--g1); box-shadow: 0 0 0 3px rgba(40,167,69,.1); }
+    .srch-inp { flex:1; padding:10px 18px; border:none; background:none; font-size:.88rem; }
+    .srch-inp::placeholder { color: var(--light); }
+    .srch-btn { padding:10px 18px; background:var(--g1); color:#fff; font-size:.95rem; flex-shrink:0; transition:var(--t); }
+    .srch-btn:hover { background: var(--g2); }
+
+    .hdr-acts { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .hdr-act { display:flex; flex-direction:column; align-items:center; gap:2px; font-size:.68rem; color:var(--med); padding:7px 10px; border-radius:8px; transition:var(--t); position:relative; cursor:pointer; }
+    .hdr-act i { font-size:1.2rem; color:var(--text); transition:var(--t); }
+    .hdr-act:hover { background:var(--gl); color:var(--g1); }
+    .hdr-act:hover i { color:var(--g1); }
+    .cart-n { position:absolute; top:2px; right:4px; width:17px; height:17px; background:var(--danger); color:#fff; border-radius:50%; font-size:.6rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .btn-login { padding:8px 18px !important; background:var(--g1); color:#fff !important; border-radius:var(--rf); font-size:.82rem; font-weight:600; }
+    .btn-login:hover { background:var(--g2) !important; }
+
+    /* ---- NAV ---- */
+    .nav { background: var(--g1); }
+    .nav-in { display:flex; align-items:center; }
+
+    .cat-drop { position:relative; }
+    .cat-btn { display:flex; align-items:center; gap:8px; padding:12px 20px; background:var(--g2); color:#fff; font-size:.87rem; font-weight:600; white-space:nowrap; border-right:1px solid rgba(255,255,255,.2); cursor:pointer; }
+    .cat-btn i.ch { transition:var(--t); }
+    .cat-drop:hover .cat-btn i.ch { transform:rotate(180deg); }
+    .cat-drop:hover .dd { display:block; }
+    .dd { display:none; position:absolute; top:100%; left:0; z-index:999; background:#fff; min-width:240px; border-radius:0 0 var(--r) var(--r); box-shadow:0 8px 28px rgba(0,0,0,.12); overflow:hidden; }
+    .dd a { display:flex; align-items:center; gap:10px; padding:10px 18px; font-size:.86rem; color:var(--text); transition:var(--t); }
+    .dd a:hover { background:var(--gl); color:var(--g1); }
+
+    .nav-links { display:flex; align-items:center; gap:2px; flex:1; padding-left:8px; }
+    .nl { padding:12px 14px; color:rgba(255,255,255,.88); font-size:.87rem; font-weight:500; white-space:nowrap; transition:var(--t); border-radius:7px; position:relative; }
+    .nl:hover, .nl.active { color:#fff; }
+    .nl.active::after { content:''; position:absolute; bottom:5px; left:50%; transform:translateX(-50%); width:18px; height:2px; background:#fff; border-radius:2px; }
+
+    .deliv-pill { margin-left:auto; background:#fff; color:var(--g1); font-size:.76rem; font-weight:700; padding:5px 13px; border-radius:var(--rf); display:flex; align-items:center; gap:7px; animation: glow 2.5s ease-in-out infinite; }
+    @keyframes glow { 0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)} 50%{box-shadow:0 0 0 5px rgba(255,255,255,.25)} }
+    .dot { width:7px; height:7px; background:var(--g1); border-radius:50%; animation:pdot 1.5s ease-in-out infinite; }
+    @keyframes pdot { 0%,100%{transform:scale(1)} 50%{transform:scale(1.5);opacity:.5} }
+
+    .ham { display:none; flex-direction:column; gap:5px; padding:12px; cursor:pointer; }
+    .ham span { width:22px; height:2px; background:#fff; border-radius:2px; transition:var(--t); }
+
+    /* ================================================
+       SECTION 1: HERO
+       ================================================ */
+    .hero {
+      background: linear-gradient(140deg, #e8f5e9 0%, #f4fbf4 45%, #e0f2e9 100%);
+      padding: 54px 0 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before { content:''; position:absolute; top:-80px; right:-80px; width:380px; height:380px; background:radial-gradient(circle, rgba(40,167,69,.1), transparent 70%); border-radius:50%; pointer-events:none; }
+    .hero::after  { content:''; position:absolute; bottom:0; left:-60px; width:260px; height:260px; background:radial-gradient(circle, rgba(40,167,69,.07), transparent 70%); border-radius:50%; pointer-events:none; }
+
+    .hero-in { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:40px; min-height:390px; position:relative; z-index:1; }
+    .hero-badge { display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--gm); color:var(--g2); font-size:.76rem; font-weight:700; padding:5px 14px; border-radius:var(--rf); margin-bottom:18px; box-shadow:0 2px 8px rgba(40,167,69,.1); }
+    .hero h1 { font-size:clamp(1.9rem, 3.8vw, 3rem); font-weight:900; line-height:1.18; margin-bottom:16px; }
+    .hero h1 em { color:var(--g1); font-style:normal; }
+    .hero-sub { color:var(--med); font-size:.97rem; line-height:1.7; margin-bottom:30px; max-width:430px; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .hero-trust { display:flex; gap:24px; flex-wrap:wrap; margin-top:34px; }
+    .trust-i { display:flex; align-items:center; gap:9px; font-size:.82rem; }
+    .trust-i i { color:var(--g1); font-size:1.05rem; }
+    .trust-i strong { display:block; font-weight:700; font-size:.85rem; color:var(--text); }
+    .trust-i span  { color:var(--light); }
+
+    .hero-img { position:relative; display:flex; justify-content:flex-end; align-items:flex-end; }
+    .hero-img img { width:100%; max-width:530px; border-radius:22px 22px 0 0; filter:drop-shadow(0 20px 44px rgba(40,167,69,.18)); transition:transform .4s ease; }
+    .hero-img:hover img { transform:translateY(-8px); }
+
+    .hf { position:absolute; background:#fff; border-radius:var(--r); box-shadow:0 4px 20px rgba(0,0,0,.1); padding:10px 14px; display:flex; align-items:center; gap:10px; }
+    .hf1 { top:24px; left:-24px; animation:f1 4s ease-in-out infinite; }
+    .hf2 { bottom:70px; left:-36px; animation:f2 4.5s ease-in-out infinite; }
+    @keyframes f1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+    @keyframes f2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(9px)} }
+    .fi { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.05rem; flex-shrink:0; }
+    .fi-g { background:var(--gl); color:var(--g1); }
+    .fi-o { background:#fff3e0; color:#e65100; }
+    .ft strong { display:block; font-size:.78rem; font-weight:700; }
+    .ft span   { font-size:.68rem; color:var(--light); }
+
+    /* ================================================
+       SECTION 2: STATS BAR
+       ================================================ */
+    .stats-bar { background: var(--g1); padding: 20px 0; }
+    .stats-in  { display:grid; grid-template-columns:repeat(4,1fr); }
+    .stat { text-align:center; padding:12px 10px; border-right:1px solid rgba(255,255,255,.2); }
+    .stat:last-child { border-right:none; }
+    .stat-n { font-size:1.7rem; font-weight:800; color:#fff; }
+    .stat-l { font-size:.75rem; color:rgba(255,255,255,.78); margin-top:2px; }
+
+    /* ================================================
+       SECTION 3: CATEGORIES
+       ================================================ */
+    .cats-grid { display:grid; grid-template-columns:repeat(9,1fr); gap:14px; }
+    .cat-card { display:flex; flex-direction:column; align-items:center; gap:9px; padding:18px 8px; border-radius:var(--rl); background:#fff; border:1.5px solid var(--border); cursor:pointer; transition:var(--t); text-align:center; text-decoration:none; color:var(--text); }
+    .cat-card:hover { border-color:var(--g1); box-shadow:var(--shd); transform:translateY(-5px); }
+    .cat-img { width:62px; height:62px; border-radius:50%; overflow:hidden; background:var(--gl); }
+    .cat-img img { width:100%; height:100%; object-fit:cover; transition:transform .3s; }
+    .cat-card:hover .cat-img img { transform:scale(1.1); }
+    .cat-nm { font-size:.73rem; font-weight:600; color:var(--med); line-height:1.3; }
+    .cat-all { border-style:dashed; border-color:var(--g1); background:var(--gl); }
+    .cat-all .cat-ico-big { width:62px; height:62px; border-radius:50%; background:var(--g1); display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.4rem; }
+    .cat-all .cat-nm { color:var(--g1); }
+
+    /* ================================================
+       SECTION 4: OFFER BANNERS
+       ================================================ */
+    .banners { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .bn { border-radius:var(--rl); padding:30px 28px; display:flex; align-items:center; justify-content:space-between; overflow:hidden; position:relative; min-height:130px; }
+    .bn-g  { background:linear-gradient(135deg, #155724, #28a745); color:#fff; }
+    .bn-o  { background:linear-gradient(135deg, #bf360c, #f57c00); color:#fff; }
+    .bn h3 { font-size:1.18rem; font-weight:700; margin-bottom:5px; }
+    .bn p  { font-size:.82rem; opacity:.85; margin-bottom:14px; }
+    .bn-em { position:absolute; right:20px; top:50%; transform:translateY(-50%); font-size:5.5rem; opacity:.13; pointer-events:none; }
+
+    /* ================================================
+       SECTION 5: PRODUCTS
+       ================================================ */
+    .prod-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+
+    .pc { background:#fff; border-radius:var(--rl); overflow:hidden; border:1.5px solid var(--border); position:relative; transition:var(--t); display:flex; flex-direction:column; }
+    .pc:hover { box-shadow:0 6px 24px rgba(0,0,0,.1); border-color:var(--gm); transform:translateY(-4px); }
+    .pc-badge { position:absolute; top:9px; left:9px; z-index:2; background:var(--g1); color:#fff; font-size:.62rem; font-weight:700; padding:3px 8px; border-radius:var(--rf); text-transform:uppercase; }
+    .pc-disc  { position:absolute; top:9px; right:9px; z-index:2; background:var(--danger); color:#fff; font-size:.62rem; font-weight:700; padding:3px 8px; border-radius:var(--rf); }
+    .pc-img-w { overflow:hidden; display:block; }
+    .pc img { width:100%; height:175px; object-fit:cover; transition:transform .35s; }
+    .pc:hover img { transform:scale(1.07); }
+    .pc-info { padding:13px 13px 15px; flex:1; display:flex; flex-direction:column; gap:5px; }
+    .pc-name { font-size:.83rem; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.4; }
+    .pc-name:hover { color:var(--g1); }
+    .pc-unit { font-size:.72rem; color:var(--light); }
+    .pc-stars { display:flex; align-items:center; gap:5px; font-size:.72rem; }
+    .pc-rev { color:var(--light); }
+    .pc-pr { display:flex; align-items:baseline; gap:8px; margin-top:2px; }
+    .pc-p  { font-size:1.02rem; font-weight:700; }
+    .pc-mrp { font-size:.77rem; color:var(--light); text-decoration:line-through; }
+    .pc-add { margin-top:8px; padding:9px; border-radius:8px; background:var(--gl); color:var(--g1); font-size:.8rem; font-weight:600; display:flex; align-items:center; justify-content:center; gap:6px; transition:var(--t); border:1.5px solid var(--gm); }
+    .pc-add:hover { background:var(--g1); color:#fff; }
+    .pc-add.added { background:var(--g1); color:#fff; pointer-events:none; }
+
+    /* ================================================
+       SECTION 6: DELIVERY
+       ================================================ */
+    .deliv-sec { background:linear-gradient(135deg, var(--g1), var(--g2)); padding:68px 0; overflow:hidden; position:relative; }
+    .deliv-sec::before { content:''; position:absolute; top:-100px; right:-100px; width:420px; height:420px; background:rgba(255,255,255,.06); border-radius:50%; pointer-events:none; }
+    .deliv-in { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; position:relative; z-index:1; }
+    .deliv-c h2 { font-size:clamp(1.5rem,2.8vw,2.1rem); font-weight:800; color:#fff; margin-bottom:14px; }
+    .deliv-c p  { color:rgba(255,255,255,.82); font-size:.95rem; margin-bottom:24px; }
+    .deliv-feats { display:flex; flex-direction:column; gap:13px; margin-bottom:30px; }
+    .df { display:flex; align-items:center; gap:12px; font-size:.88rem; color:#fff; }
+    .df i { color:#a5d6a7; font-size:1.15rem; flex-shrink:0; }
+    .deliv-img { text-align:right; }
+    .deliv-img img { border-radius:var(--rxl); width:100%; max-width:460px; box-shadow:0 20px 50px rgba(0,0,0,.28); }
+
+    /* ================================================
+       SECTION 7: WHY CHOOSE US
+       ================================================ */
+    .why-g { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:36px; }
+    .why-c { background:#fff; border-radius:var(--rl); padding:28px 20px; text-align:center; border:1.5px solid var(--border); transition:var(--t); }
+    .why-c:hover { border-color:var(--g1); box-shadow:var(--shd); transform:translateY(-5px); }
+    .why-ico { width:64px; height:64px; border-radius:50%; background:var(--gl); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:1.55rem; color:var(--g1); transition:var(--t); }
+    .why-c:hover .why-ico { background:var(--g1); color:#fff; }
+    .why-c h3 { font-size:.97rem; font-weight:700; margin-bottom:8px; }
+    .why-c p  { font-size:.82rem; color:var(--light); }
+
+    /* ================================================
+       SECTION 8: TESTIMONIALS
+       ================================================ */
+    .test-g { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:36px; }
+    .test-c { background:#fff; border-radius:var(--rl); padding:24px; border:1.5px solid var(--border); position:relative; transition:var(--t); }
+    .test-c:hover { border-color:var(--gm); box-shadow:0 6px 24px rgba(0,0,0,.08); }
+    .qmark { font-size:2.2rem; color:var(--gl); position:absolute; top:14px; right:18px; line-height:1; }
+    .test-stars { margin-bottom:8px; }
+    .test-txt { font-size:.85rem; color:var(--med); line-height:1.75; font-style:italic; margin-bottom:18px; }
+    .test-auth { display:flex; align-items:center; gap:11px; }
+    .test-av { width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--gl); flex-shrink:0; }
+    .test-nm { font-size:.87rem; font-weight:700; }
+    .test-loc { font-size:.72rem; color:var(--light); }
+
+    /* ================================================
+       SECTION 9: ABOUT / OWNER
+       ================================================ */
+    .about-g { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .about-img { border-radius:var(--rxl); overflow:hidden; box-shadow:0 14px 40px rgba(0,0,0,.12); }
+    .about-img img { width:100%; }
+    .about-c .badge { margin-bottom:14px; }
+    .about-c h2 { font-size:clamp(1.4rem,2.5vw,1.95rem); font-weight:800; line-height:1.3; margin-bottom:16px; }
+    .about-c p  { color:var(--med); font-size:.92rem; line-height:1.8; margin-bottom:13px; }
+    .astats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
+    .astat { text-align:center; padding:18px 10px; background:var(--gl); border-radius:var(--rl); }
+    .astat-n { font-size:1.65rem; font-weight:800; color:var(--g2); }
+    .astat-l { font-size:.74rem; color:var(--med); }
+
+    /* Owner card */
+    .owner-sec { padding:72px 0; background: linear-gradient(140deg, #0d1f0d 0%, #1a3a1a 100%); }
+    .owner-in  { display:grid; grid-template-columns:320px 1fr; gap:52px; align-items:center; }
+    .owner-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:var(--rxl); padding:32px 24px; text-align:center; }
+    .owner-av { width:160px; height:160px; border-radius:50%; object-fit:cover; margin:0 auto 16px; border:4px solid var(--g1); box-shadow:0 0 0 6px rgba(40,167,69,.18); }
+    .owner-nm { font-size:1.15rem; font-weight:700; color:#fff; }
+    .owner-role { font-size:.8rem; color:#a5d6a7; margin-top:4px; }
+    .owner-soc { display:flex; justify-content:center; gap:10px; margin-top:16px; }
+    .owner-si { width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; color:#a5d6a7; font-size:.9rem; transition:var(--t); }
+    .owner-si:hover { background:var(--g1); color:#fff; }
+    .owner-c h2 { font-size:1.6rem; font-weight:800; color:#fff; margin-bottom:14px; }
+    .owner-c blockquote { font-size:1.02rem; font-style:italic; color:rgba(255,255,255,.82); line-height:1.85; border-left:3px solid var(--g1); padding-left:20px; margin-bottom:22px; }
+    .owner-c p  { font-size:.88rem; color:rgba(255,255,255,.62); line-height:1.8; margin-bottom:20px; }
+    .owner-promises { display:flex; flex-direction:column; gap:10px; }
+    .op { display:flex; align-items:center; gap:10px; font-size:.86rem; color:rgba(255,255,255,.78); }
+    .op i { color:var(--g1); }
+
+    /* ================================================
+       SECTION 10: NEWSLETTER
+       ================================================ */
+    .nl-sec { background:linear-gradient(135deg, var(--gl), #f1fff1); padding:64px 0; text-align:center; border-top:1px solid var(--gm); border-bottom:1px solid var(--gm); }
+    .nl-sec h2 { font-size:1.7rem; font-weight:800; margin-bottom:8px; }
+    .nl-sec p  { color:var(--med); margin-bottom:28px; }
+    .nl-form { display:flex; max-width:460px; margin:0 auto; border:2px solid var(--g1); border-radius:var(--rf); overflow:hidden; background:#fff; }
+    .nl-form input { flex:1; padding:12px 20px; border:none; font-size:.9rem; }
+    .nl-form button { background:var(--g1); color:#fff; padding:12px 24px; font-weight:600; font-size:.9rem; transition:var(--t); flex-shrink:0; }
+    .nl-form button:hover { background:var(--g2); }
+
+    /* ================================================
+       SECTION 11: CONTACT
+       ================================================ */
+    .contact-g { display:grid; grid-template-columns:1fr 1fr; gap:46px; }
+    .cform-box { background:#fff; border-radius:var(--rl); border:1.5px solid var(--border); padding:36px; }
+    .cform-box h2 { font-size:1.35rem; font-weight:800; margin-bottom:6px; }
+    .cform-box .sub { color:var(--light); font-size:.86rem; margin-bottom:24px; }
+    .fg { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+    .fg label { font-size:.8rem; font-weight:600; color:var(--med); }
+    .fc { padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; font-size:.88rem; transition:var(--t); width:100%; }
+    .fc:focus { outline:none; border-color:var(--g1); box-shadow:0 0 0 3px rgba(40,167,69,.1); }
+    .fg-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .cinfo { display:flex; flex-direction:column; gap:18px; }
+    .ci-card { background:#fff; border-radius:var(--rl); border:1.5px solid var(--border); padding:22px 20px; display:flex; align-items:flex-start; gap:16px; transition:var(--t); }
+    .ci-card:hover { border-color:var(--g1); box-shadow:var(--sh); }
+    .ci-ico { width:50px; height:50px; border-radius:50%; background:var(--gl); display:flex; align-items:center; justify-content:center; font-size:1.2rem; color:var(--g1); flex-shrink:0; }
+    .ci-t h4 { font-weight:700; margin-bottom:4px; font-size:.93rem; }
+    .ci-t p  { font-size:.83rem; color:var(--med); line-height:1.6; }
+    .map-box { background:linear-gradient(135deg, var(--gl), var(--gm)); border-radius:var(--rl); padding:36px; text-align:center; color:var(--g3); margin-top:18px; }
+    .map-box i { font-size:2.4rem; margin-bottom:8px; }
+    .map-box h4 { font-weight:700; margin-bottom:4px; }
+    .map-box p  { font-size:.82rem; opacity:.75; }
+
+    /* ================================================
+       FOOTER
+       ================================================ */
+    footer { background:#0a1a0a; color:#8faa8f; padding:56px 0 20px; }
+    .foot-g { display:grid; grid-template-columns:2fr 1fr 1fr 1.2fr; gap:40px; margin-bottom:40px; }
+    .foot-brand .brand { color:#fff; }
+    .foot-brand .tag   { color:#4a6a4a; }
+    .foot-brand p { font-size:.84rem; line-height:1.75; margin:12px 0 18px; }
+    .foot-soc { display:flex; gap:9px; }
+    .fsi { width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.07); display:flex; align-items:center; justify-content:center; font-size:.88rem; transition:var(--t); }
+    .fsi:hover { background:var(--g1); color:#fff; transform:translateY(-3px); }
+    .foot-col h4 { color:#fff; font-size:.92rem; font-weight:700; margin-bottom:16px; }
+    .foot-col ul li { margin-bottom:9px; }
+    .foot-col ul li a { font-size:.83rem; transition:var(--t); }
+    .foot-col ul li a:hover { color:var(--g1); padding-left:4px; }
+    .fci { display:flex; align-items:flex-start; gap:9px; margin-bottom:11px; font-size:.82rem; }
+    .fci i { color:var(--g1); margin-top:3px; flex-shrink:0; }
+    .pay-m { margin-top:16px; }
+    .pay-m p { font-size:.75rem; margin-bottom:8px; }
+    .pay-ic { display:flex; gap:7px; flex-wrap:wrap; }
+    .pay-tag { background:rgba(255,255,255,.1); color:#fff; padding:4px 10px; border-radius:6px; font-size:.72rem; font-weight:600; letter-spacing:.4px; }
+    .foot-bot { border-top:1px solid rgba(255,255,255,.07); padding-top:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .foot-bot p { font-size:.78rem; }
+    .foot-links { display:flex; gap:18px; }
+    .foot-links a { font-size:.78rem; }
+    .foot-links a:hover { color:var(--g1); }
+
+    /* ================================================
+       CART TOAST
+       ================================================ */
+    .toast { position:fixed; bottom:28px; right:28px; z-index:9999; background:var(--g2); color:#fff; padding:12px 22px; border-radius:var(--rf); font-size:.87rem; font-weight:600; display:flex; align-items:center; gap:8px; transform:translateY(80px); opacity:0; transition:all .3s ease; box-shadow:0 8px 28px rgba(0,0,0,.2); pointer-events:none; }
+    .toast.show { transform:translateY(0); opacity:1; }
+
+    /* ================================================
+       RESPONSIVE
+       ================================================ */
+    @media (max-width:1100px) {
+      .cats-grid { grid-template-columns:repeat(5,1fr); }
+      .prod-grid { grid-template-columns:repeat(4,1fr); }
+      .foot-g    { grid-template-columns:1fr 1fr; gap:28px; }
+      .deliv-in  { gap:36px; }
+      .why-g     { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:900px) {
+      .hero-in   { grid-template-columns:1fr; text-align:center; }
+      .hero-img  { justify-content:center; }
+      .hero-trust { justify-content:center; }
+      .hero-btns { justify-content:center; }
+      .hf        { display:none; }
+      .deliv-in  { grid-template-columns:1fr; }
+      .deliv-img { display:none; }
+      .about-g   { grid-template-columns:1fr; }
+      .owner-in  { grid-template-columns:1fr; text-align:center; }
+      .owner-c blockquote { text-align:left; }
+      .contact-g { grid-template-columns:1fr; }
+      .banners   { grid-template-columns:1fr; }
+      .test-g    { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:768px) {
+      .topbar .container { justify-content:center; }
+      .tbl .location { display:none; }
+      .hdr-main { flex-wrap:wrap; gap:10px; }
+      .srch { order:3; width:100%; max-width:100%; }
+      .hdr-act span { display:none; }
+      .nav-links { display:none; flex-direction:column; width:100%; background:var(--g3); position:absolute; top:100%; left:0; padding:8px; border-top:2px solid rgba(255,255,255,.15); }
+      .nav-links.open { display:flex; }
+      .ham { display:flex; }
+      .nav-in { position:relative; }
+      .deliv-pill { display:none; }
+      .cats-grid { grid-template-columns:repeat(4,1fr); }
+      .prod-grid { grid-template-columns:repeat(2,1fr); }
+      .astats    { grid-template-columns:1fr; }
+      .stats-in  { grid-template-columns:repeat(2,1fr); }
+      .foot-g    { grid-template-columns:1fr; }
+      .why-g     { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:480px) {
+      .cats-grid { grid-template-columns:repeat(3,1fr); }
+      .prod-grid { grid-template-columns:repeat(2,1fr); }
+      .test-g    { grid-template-columns:1fr; }
+      .why-g     { grid-template-columns:1fr 1fr; }
+      .fg-row    { grid-template-columns:1fr; }
+      .hero h1   { font-size:1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===========================
+     TOP BAR
+     =========================== -->
+<div class="topbar">
+  <div class="container">
+    <div class="tbl">
+      <span class="location"><i class="fas fa-map-marker-alt"></i> Delivering to: Model Town, Delhi 110009</span>
+      <a href="#"><i class="fas fa-mobile-alt"></i> Download App</a>
+    </div>
+    <div class="tbr">
+      <a href="tel:+919876543210"><i class="fas fa-phone"></i> +91 98765 43210</a>
+      <a href="#contact"><i class="fas fa-headset"></i> Support</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     HEADER
+     =========================== -->
+<header id="hdr">
+  <div class="container">
+    <div class="hdr-main">
+      <!-- Logo -->
+      <a href="#home" class="logo">
+        <div class="logo-ico"><i class="fas fa-shopping-basket"></i></div>
+        <div class="logo-txt">
+          <div class="brand">FreshMart</div>
+          <div class="tag">Freshness You Deserve</div>
+        </div>
+      </a>
+
+      <!-- Search -->
+      <div class="srch">
+        <form class="srch-form" onsubmit="handleSearch(event)">
+          <input type="text" class="srch-inp" id="srch-inp" placeholder="Search for fruits, veggies, dairy, snacks…" />
+          <button type="submit" class="srch-btn"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+
+      <!-- Actions -->
+      <div class="hdr-acts">
+        <div class="hdr-act" onclick="scrollTo('#about')">
+          <i class="fas fa-user"></i>
+          <span>Account</span>
+        </div>
+        <div class="hdr-act">
+          <i class="far fa-heart"></i>
+          <span>Wishlist</span>
+        </div>
+        <a href="#products" class="hdr-act" id="cart-btn">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Cart</span>
+          <span class="cart-n" id="cart-count" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-in">
+        <!-- All Categories Dropdown -->
+        <div class="cat-drop">
+          <div class="cat-btn">
+            <i class="fas fa-bars"></i> All Categories <i class="fas fa-chevron-down ch"></i>
+          </div>
+          <div class="dd">
+            <a href="#categories"><span>🥦</span> Fruits &amp; Vegetables</a>
+            <a href="#categories"><span>🧀</span> Dairy &amp; Bakery</a>
+            <a href="#categories"><span>🌾</span> Atta, Rice &amp; Pulses</a>
+            <a href="#categories"><span>🍪</span> Snacks &amp; Branded Foods</a>
+            <a href="#categories"><span>🥤</span> Beverages</a>
+            <a href="#categories"><span>🧴</span> Personal Care</a>
+            <a href="#categories"><span>🧹</span> Household Essentials</a>
+            <a href="#categories"><span>👶</span> Baby Care</a>
+          </div>
+        </div>
+
+        <!-- Nav Links -->
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#home"       class="nl active">Home</a></li>
+          <li><a href="#products"   class="nl">Shop</a></li>
+          <li><a href="#offers"     class="nl">Offers</a></li>
+          <li><a href="#about"      class="nl">About Us</a></li>
+          <li><a href="#contact"    class="nl">Contact Us</a></li>
+        </ul>
+
+        <!-- Online Delivery Pill -->
+        <div class="deliv-pill">
+          <div class="dot"></div>
+          <i class="fas fa-truck"></i> Online Delivery Available
+        </div>
+
+        <!-- Hamburger -->
+        <button class="ham" id="ham" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+<!-- ===========================
+     SECTION 1 · HERO
+     =========================== -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-in">
+      <!-- Content -->
+      <div class="anim">
+        <div class="hero-badge"><i class="fas fa-leaf"></i> 100% Fresh &amp; Organic Products</div>
+        <h1>Groceries Delivered <em>Fresh</em> to Your Home</h1>
+        <p class="hero-sub">Your one-stop online mart for daily essentials, fresh produce, dairy, snacks and more. Order now and get doorstep delivery in 30–60 minutes!</p>
+        <div class="hero-btns">
+          <a href="#products" class="btn btn-g btn-lg"><i class="fas fa-shopping-bag"></i> Shop Now</a>
+          <a href="#offers"   class="btn btn-o btn-lg"><i class="fas fa-tag"></i> View Offers</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-i">
+            <i class="fas fa-shield-alt"></i>
+            <div><strong>100% Fresh</strong><span>Quality Assured</span></div>
+          </div>
+          <div class="trust-i">
+            <i class="fas fa-truck"></i>
+            <div><strong>On-Time Delivery</strong><span>30–60 minutes</span></div>
+          </div>
+          <div class="trust-i">
+            <i class="fas fa-tag"></i>
+            <div><strong>Best Prices</strong><span>Everyday</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="hero-img anim" style="transition-delay:.18s">
+        <!-- Floating cards -->
+        <div class="hf hf1">
+          <div class="fi fi-g"><i class="fas fa-leaf"></i></div>
+          <div class="ft"><strong>Organic</strong><span>Farm Verified</span></div>
+        </div>
+        <div class="hf hf2">
+          <div class="fi fi-o"><i class="fas fa-star"></i></div>
+          <div class="ft"><strong>4.8★ Rated</strong><span>12,000+ Customers</span></div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=620&h=520&fit=crop&q=80"
+             alt="Fresh grocery basket with colorful fruits and vegetables" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     SECTION 2 · STATS BAR
+     =========================== -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-in">
+      <div class="stat">
+        <div class="stat-n" id="stat1">0</div>
+        <div class="stat-l">Happy Customers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n" id="stat2">0</div>
+        <div class="stat-l">Products Available</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n" id="stat3">0</div>
+        <div class="stat-l">Cities Served</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n" id="stat4">0</div>
+        <div class="stat-l">Daily Orders</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===========================
+     SECTION 3 · CATEGORIES
+     =========================== -->
+<section id="categories" class="sec">
+  <div class="container">
+    <div class="between sh anim">
+      <div class="sh-line"><h2>Shop by <span class="green">Category</span></h2></div>
+      <a href="#products" class="va">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="cats-grid anim" id="cats-grid"></div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     SECTION 4 · OFFER BANNERS
+     =========================== -->
+<section id="offers" class="sec" style="padding-top:0">
+  <div class="container">
+    <div class="banners anim">
+      <div class="bn bn-g">
+        <div>
+          <h3>Fresh Fruits &amp; Vegetables</h3>
+          <p>Up to 30% OFF on farm-fresh daily produce</p>
+          <a href="#products" class="btn btn-w btn-sm"><i class="fas fa-arrow-right"></i> Shop Now</a>
+        </div>
+        <div class="bn-em">🥬</div>
+      </div>
+      <div class="bn bn-o">
+        <div>
+          <h3>Dairy &amp; Breakfast Deals</h3>
+          <p>Best prices on milk, butter, paneer &amp; cereals</p>
+          <a href="#products" class="btn btn-w btn-sm"><i class="fas fa-arrow-right"></i> Shop Now</a>
+        </div>
+        <div class="bn-em">🥛</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     SECTION 5 · BEST SELLING
+     =========================== -->
+<section id="products" class="sec-alt">
+  <div class="container">
+    <div class="between sh anim">
+      <div class="sh-line"><h2>Best <span class="green">Selling</span> Products</h2></div>
+      <a href="#products" class="va">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="prod-grid anim" id="prod-grid"></div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     SECTION 6 · DELIVERY
+     =========================== -->
+<section class="deliv-sec">
+  <div class="container">
+    <div class="deliv-in">
+      <div class="deliv-c anim">
+        <div class="badge" style="background:rgba(255,255,255,.12);color:#a5d6a7;border-color:rgba(255,255,255,.2);margin-bottom:16px">
+          <i class="fas fa-truck"></i> Fast &amp; Reliable Delivery
+        </div>
+        <h2>Online Delivery — Right at Your Doorstep!</h2>
+        <p>Skip the traffic and long queues. Get groceries delivered to your home in as fast as 30 minutes, available 7 days a week.</p>
+        <div class="deliv-feats">
+          <div class="df"><i class="fas fa-clock"></i> 30–60 Minute Express Delivery</div>
+          <div class="df"><i class="fas fa-map-marker-alt"></i> Real-time order tracking on your phone</div>
+          <div class="df"><i class="fas fa-rupee-sign"></i> Free delivery on orders above ₹499</div>
+          <div class="df"><i class="fas fa-undo"></i> Hassle-free returns within 24 hours</div>
+          <div class="df"><i class="fas fa-shield-alt"></i> Hygienically packed and contact-safe</div>
+        </div>
+        <a href="#contact" class="btn btn-w btn-lg">
+          <i class="fas fa-shopping-bag"></i> Order Now
+        </a>
+      </div>
+      <div class="deliv-img anim" style="transition-delay:.22s">
+        <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=600&h=440&fit=crop&q=80"
+             alt="FreshMart delivery executive bringing groceries to home" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     SECTION 7 · WHY CHOOSE US
+     =========================== -->
+<section class="sec">
+  <div class="container">
+    <div class="sh tc anim">
+      <h2>Why Choose <span class="green">FreshMart</span>?</h2>
+      <p>We're committed to delivering the best grocery experience in Delhi</p>
+    </div>
+    <div class="why-g">
+      <div class="why-c anim">
+        <div class="why-ico"><i class="fas fa-store"></i></div>
+        <h3>Wide Range of Products</h3>
+        <p>Everything you need — fresh produce, dairy, snacks, beverages, personal care and household essentials all in one place.</p>
+      </div>
+      <div class="why-c anim" style="transition-delay:.08s">
+        <div class="why-ico"><i class="fas fa-certificate"></i></div>
+        <h3>Best Quality Guaranteed</h3>
+        <p>100% genuine, FSSAI-certified products sourced directly from trusted farmers and verified distributors.</p>
+      </div>
+      <div class="why-c anim" style="transition-delay:.16s">
+        <div class="why-ico"><i class="fas fa-truck"></i></div>
+        <h3>Fast &amp; Safe Delivery</h3>
+        <p>On-time delivery every time. Your groceries are handled with utmost hygiene and care from store to door.</p>
+      </div>
+      <div class="why-c anim" style="transition-delay:.24s">
+        <div class="why-ico"><i class="fas fa-undo-alt"></i></div>
+        <h3>Easy Returns</h3>
+        <p>Not satisfied? Our no-questions-asked return policy ensures a 100% refund or replacement within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     SECTION 8 · TESTIMONIALS
+     =========================== -->
+<section class="sec-alt">
+  <div class="container">
+    <div class="sh tc anim">
+      <h2>What Our <span class="green">Customers</span> Say</h2>
+      <p>Trusted by 12,000+ happy families across Delhi</p>
+    </div>
+    <div class="test-g">
+      <div class="test-c anim">
+        <div class="qmark">"</div>
+        <div class="test-stars"><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i></div>
+        <p class="test-txt">"FreshMart has completely changed how I shop for groceries. The produce is always fresh, delivery is lightning fast and prices are genuinely the best in the city. Highly recommended!"</p>
+        <div class="test-auth">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&q=80" alt="Priya Sharma" class="test-av" />
+          <div>
+            <div class="test-nm">Priya Sharma</div>
+            <div class="test-loc"><i class="fas fa-map-marker-alt"></i> Model Town, Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-c anim" style="transition-delay:.1s">
+        <div class="qmark">"</div>
+        <div class="test-stars"><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i><i class="fas fa-star-half-alt stars"></i></div>
+        <p class="test-txt">"I order every week from FreshMart. The dairy and vegetable quality is excellent. The online delivery feature is so convenient — no more long queues at the market for me!"</p>
+        <div class="test-auth">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&q=80" alt="Rahul Verma" class="test-av" />
+          <div>
+            <div class="test-nm">Rahul Verma</div>
+            <div class="test-loc"><i class="fas fa-map-marker-alt"></i> Pitampura, Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-c anim" style="transition-delay:.2s">
+        <div class="qmark">"</div>
+        <div class="test-stars"><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i><i class="fas fa-star stars"></i></div>
+        <p class="test-txt">"Best grocery service in Delhi! Amazing deals, super fresh products and their customer support team is incredibly helpful. I have already referred 10 friends to FreshMart!"</p>
+        <div class="test-auth">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&q=80" alt="Anita Kapoor" class="test-av" />
+          <div>
+            <div class="test-nm">Anita Kapoor</div>
+            <div class="test-loc"><i class="fas fa-map-marker-alt"></i> Rohini, Delhi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     SECTION 9 · ABOUT US
+     =========================== -->
+<section id="about" class="sec">
+  <div class="container">
+    <div class="about-g">
+      <div class="about-img anim">
+        <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=600&h=500&fit=crop&q=80"
+             alt="FreshMart store interior with fresh groceries" />
+      </div>
+      <div class="about-c anim" style="transition-delay:.18s">
+        <div class="badge"><i class="fas fa-store"></i> Est. 2019 — Model Town, Delhi</div>
+        <h2>Bringing <span class="green">Freshness</span> &amp; Convenience to Every Home</h2>
+        <p>FreshMart was born from a simple belief — every Delhi family deserves access to fresh, quality groceries at honest prices, without the hassle of crowded markets.</p>
+        <p>Founded in 2019, we started as a small neighbourhood store and have grown into one of Delhi's most trusted online grocery platforms, sourcing directly from farmers and certified distributors.</p>
+        <div class="astats">
+          <div class="astat">
+            <div class="astat-n">12K+</div>
+            <div class="astat-l">Happy Customers</div>
+          </div>
+          <div class="astat">
+            <div class="astat-n">500+</div>
+            <div class="astat-l">Products</div>
+          </div>
+          <div class="astat">
+            <div class="astat-n">5 Yrs</div>
+            <div class="astat-l">Of Freshness</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     SECTION 10 · OWNER
+     =========================== -->
+<section class="owner-sec">
+  <div class="container">
+    <div class="owner-in anim">
+      <!-- Owner Card -->
+      <div class="owner-card">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop&q=80"
+             alt="Rajesh Kumar — Founder & Owner, FreshMart" class="owner-av" />
+        <div class="owner-nm">Rajesh Kumar</div>
+        <div class="owner-role">Founder &amp; Owner, FreshMart</div>
+        <div class="owner-soc">
+          <a href="#" class="owner-si"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="owner-si"><i class="fab fa-instagram"></i></a>
+          <a href="#contact" class="owner-si"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <!-- Owner Message -->
+      <div class="owner-c">
+        <h2>A Message from <span style="color:#a5d6a7">Our Founder</span></h2>
+        <blockquote>
+          "I started FreshMart with a simple belief — every family deserves fresh, affordable groceries delivered with honesty and care. What began as a small corner store has grown into something truly special, and I am humbled every single day by the trust our customers place in us."
+        </blockquote>
+        <p>With over 15 years of experience in food retail, Rajesh personally oversees sourcing relationships with 50+ local farmers and certified suppliers, ensuring every product meets FreshMart's uncompromising quality standards.</p>
+        <div class="owner-promises">
+          <div class="op"><i class="fas fa-check-circle"></i> 15+ years experience in food &amp; retail</div>
+          <div class="op"><i class="fas fa-check-circle"></i> Direct partnerships with 50+ local farmers</div>
+          <div class="op"><i class="fas fa-check-circle"></i> Personally ensures quality control every day</div>
+          <div class="op"><i class="fas fa-check-circle"></i> Available personally for customer escalations</div>
+          <div class="op"><i class="fas fa-check-circle"></i> Committed to sustainable, zero-waste practices</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     SECTION 11 · NEWSLETTER
+     =========================== -->
+<section class="nl-sec anim">
+  <div class="container">
+    <h2>Stay Fresh. Stay Updated! 🥦</h2>
+    <p>Subscribe and get exclusive deals, new arrivals and seasonal offers straight to your inbox.</p>
+    <form class="nl-form" onsubmit="handleNL(event)">
+      <input type="email" placeholder="Enter your email address..." required />
+      <button type="submit" id="nl-btn"><i class="fas fa-paper-plane"></i> Subscribe</button>
+    </form>
+  </div>
+</section>
+
+
+<!-- ===========================
+     SECTION 12 · CONTACT
+     =========================== -->
+<section id="contact" class="sec">
+  <div class="container">
+    <div class="sh tc anim">
+      <h2>Get in <span class="green">Touch</span></h2>
+      <p>We'd love to hear from you. Reach out anytime!</p>
+    </div>
+    <div class="contact-g anim">
+      <!-- Contact Form -->
+      <div class="cform-box">
+        <h2>Send Us a Message</h2>
+        <p class="sub">Fill out the form below and we'll get back to you within 2 hours.</p>
+        <form onsubmit="handleContact(event)">
+          <div class="fg-row">
+            <div class="fg">
+              <label for="cf-name">Your Name</label>
+              <input type="text" id="cf-name" class="fc" placeholder="Rajesh Kumar" required />
+            </div>
+            <div class="fg">
+              <label for="cf-phone">Phone Number</label>
+              <input type="tel" id="cf-phone" class="fc" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+          <div class="fg">
+            <label for="cf-email">Email Address</label>
+            <input type="email" id="cf-email" class="fc" placeholder="you@example.com" required />
+          </div>
+          <div class="fg">
+            <label for="cf-subject">Subject</label>
+            <select id="cf-subject" class="fc">
+              <option>Order Inquiry</option>
+              <option>Delivery Issue</option>
+              <option>Return / Refund</option>
+              <option>Product Feedback</option>
+              <option>Partnership / Vendor</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="cf-msg">Your Message</label>
+            <textarea id="cf-msg" class="fc" rows="4" placeholder="Tell us how we can help you..." style="resize:vertical"></textarea>
+          </div>
+          <button type="submit" class="btn btn-g btn-blk btn-lg" id="cf-submit">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="cinfo">
+        <div class="ci-card">
+          <div class="ci-ico"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="ci-t">
+            <h4>Our Location</h4>
+            <p>FreshMart, Main Market, Model Town<br>Delhi – 110009, India</p>
+          </div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-ico"><i class="fas fa-phone"></i></div>
+          <div class="ci-t">
+            <h4>Call Us</h4>
+            <p><a href="tel:+919876543210">+91 98765 43210</a><br><small style="color:var(--light)">Mon–Sun: 9 AM – 9 PM</small></p>
+          </div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-ico"><i class="fas fa-envelope"></i></div>
+          <div class="ci-t">
+            <h4>Email Us</h4>
+            <p><a href="mailto:support@freshmart.com">support@freshmart.com</a><br><small style="color:var(--light)">We reply within 2 hours</small></p>
+          </div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-ico"><i class="fas fa-clock"></i></div>
+          <div class="ci-t">
+            <h4>Working Hours</h4>
+            <p>Store: 8 AM – 10 PM daily<br>Delivery: 9 AM – 9 PM daily</p>
+          </div>
+        </div>
+        <div class="map-box">
+          <i class="fas fa-map-marked-alt"></i>
+          <h4>Model Town, Delhi 110009</h4>
+          <p>Near Main Market, Opp. Metro Station</p>
+          <a href="https://maps.google.com" target="_blank" class="btn btn-g btn-sm" style="margin-top:14px;display:inline-flex">
+            <i class="fas fa-directions"></i> Get Directions
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     FOOTER
+     =========================== -->
+<footer>
+  <div class="container">
+    <div class="foot-g">
+      <!-- Brand -->
+      <div class="foot-brand">
+        <a href="#home" class="logo" style="margin-bottom:12px">
+          <div class="logo-ico"><i class="fas fa-shopping-basket"></i></div>
+          <div class="logo-txt">
+            <div class="brand">FreshMart</div>
+            <div class="tag">Freshness You Deserve</div>
+          </div>
+        </a>
+        <p>Your trusted online grocery partner since 2019. Farm-fresh products delivered to your doorstep with love and care.</p>
+        <div class="foot-soc">
+          <a href="#" class="fsi"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="fsi"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="fsi"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="fsi"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="pay-m">
+          <p>We Accept:</p>
+          <div class="pay-ic">
+            <span class="pay-tag">VISA</span>
+            <span class="pay-tag">GPay</span>
+            <span class="pay-tag">UPI</span>
+            <span class="pay-tag">COD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Shop</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div class="foot-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#contact">Delivery Information</a></li>
+          <li><a href="#contact">Returns &amp; Refunds</a></li>
+          <li><a href="#contact">Terms &amp; Conditions</a></li>
+          <li><a href="#contact">Privacy Policy</a></li>
+          <li><a href="#contact">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="foot-col">
+        <h4>Contact Us</h4>
+        <div class="fci"><i class="fas fa-map-marker-alt"></i><span>Model Town, Delhi 110009</span></div>
+        <div class="fci"><i class="fas fa-phone"></i><a href="tel:+919876543210">+91 98765 43210</a></div>
+        <div class="fci"><i class="fas fa-envelope"></i><a href="mailto:support@freshmart.com">support@freshmart.com</a></div>
+        <div class="fci"><i class="fas fa-clock"></i><span>Mon–Sun: 9 AM – 9 PM</span></div>
+      </div>
+    </div>
+
+    <div class="foot-bot">
+      <p>&copy; 2024 FreshMart. All rights reserved. Designed with <i class="fas fa-heart" style="color:#e74c3c"></i> in Delhi.</p>
+      <div class="foot-links">
+        <a href="#contact">Privacy</a>
+        <a href="#contact">Terms</a>
+        <a href="#contact">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Toast -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> Added to cart!</div>
+
+
+<!-- ===========================
+     JAVASCRIPT
+     =========================== -->
+<script>
+/* ---------- Data ---------- */
+const categories = [
+  { id:"fv",  name:"Fruits &<br>Vegetables", icon:"🥦", img:"https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=120&h=120&fit=crop&q=80" },
+  { id:"db",  name:"Dairy &<br>Bakery",      icon:"🧀", img:"https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=120&h=120&fit=crop&q=80" },
+  { id:"rp",  name:"Atta, Rice<br>& Pulses", icon:"🌾", img:"https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=120&h=120&fit=crop&q=80" },
+  { id:"sn",  name:"Snacks &<br>Branded",    icon:"🍪", img:"https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=120&h=120&fit=crop&q=80" },
+  { id:"bv",  name:"Beverages",              icon:"🥤", img:"https://images.unsplash.com/photo-1544145945-f90425340c7e?w=120&h=120&fit=crop&q=80" },
+  { id:"pc",  name:"Personal<br>Care",       icon:"🧴", img:"https://images.unsplash.com/photo-1556228578-dd25dbba91e3?w=120&h=120&fit=crop&q=80" },
+  { id:"hh",  name:"Household<br>Essentials",icon:"🧹", img:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=120&h=120&fit=crop&q=80" },
+  { id:"bc",  name:"Baby Care",              icon:"👶", img:"https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=120&h=120&fit=crop&q=80" },
+];
+
+const products = [
+  { id:1,  name:"Daawat Rozana Basmati Rice 5kg",    price:649, mrp:750, badge:"Bestseller", img:"https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=300&h=280&fit=crop&q=80", rat:4.5, rev:234, unit:"5 kg" },
+  { id:2,  name:"Amul Taza Toned Milk 1L",            price:56,  mrp:60,  badge:"Popular",   img:"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=300&h=280&fit=crop&q=80", rat:4.3, rev:189, unit:"1 L"  },
+  { id:3,  name:"Saffola Gold Refined Oil 1L",        price:135, mrp:150, badge:"Bestseller", img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&h=280&fit=crop&q=80", rat:4.6, rev:312, unit:"1 L"  },
+  { id:4,  name:"Kellogg's Corn Flakes 500g",         price:190, mrp:210, badge:"Popular",   img:"https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=280&fit=crop&q=80", rat:4.4, rev:156, unit:"500 g"},
+  { id:5,  name:"Haldiram's Bhujia Sev 400g",         price:85,  mrp:100, badge:"Popular",   img:"https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=300&h=280&fit=crop&q=80", rat:4.2, rev:98,  unit:"400 g"},
+  { id:6,  name:"Aashirvaad Whole Wheat Atta 5kg",   price:249, mrp:285, badge:"Popular",   img:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300&h=280&fit=crop&q=80", rat:4.4, rev:567, unit:"5 kg" },
+  { id:7,  name:"Amul Butter Unsalted 100g",          price:52,  mrp:60,  badge:"Fresh",     img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&h=280&fit=crop&q=80", rat:4.6, rev:345, unit:"100 g"},
+  { id:8,  name:"Tropicana Mixed Fruit Juice 1L",     price:99,  mrp:120, badge:"Popular",   img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=300&h=280&fit=crop&q=80", rat:4.3, rev:234, unit:"1 L"  },
+  { id:9,  name:"Maggi 2-Minute Noodles 4-Pack",      price:60,  mrp:72,  badge:"Popular",   img:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=300&h=280&fit=crop&q=80", rat:4.5, rev:789, unit:"4 packs"},
+  { id:10, name:"Fresh Bananas (1 Dozen)",             price:45,  mrp:60,  badge:"Fresh",     img:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&h=280&fit=crop&q=80", rat:4.3, rev:156, unit:"1 dozen"},
+];
+
+/* ---------- Cart ---------- */
+let cart = JSON.parse(localStorage.getItem('fm_cart')||'[]');
+
+function saveCart() {
+  localStorage.setItem('fm_cart', JSON.stringify(cart));
+  const n = cart.reduce((s,i)=>s+i.qty,0);
+  const el = document.getElementById('cart-count');
+  el.textContent = n;
+  el.style.display = n > 0 ? 'flex' : 'none';
+}
+
+function addToCart(id, btn) {
+  const p = products.find(x=>x.id===id);
+  if (!p) return;
+  const ex = cart.find(x=>x.id===id);
+  ex ? ex.qty++ : cart.push({...p, qty:1});
+  saveCart();
+  btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+  btn.classList.add('added');
+  showToast();
+  setTimeout(()=>{ btn.innerHTML='<i class="fas fa-shopping-cart"></i> Add to Cart'; btn.classList.remove('added'); }, 1600);
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ---------- Stars ---------- */
+function stars(r) {
+  const f=Math.floor(r), h=r%1>=.5?1:0, e=5-f-h;
+  return `${'<i class="fas fa-star stars"></i>'.repeat(f)}${'<i class="fas fa-star-half-alt stars"></i>'.repeat(h)}${'<i class="far fa-star stars"></i>'.repeat(e)}`;
+}
+
+/* ---------- Discount ---------- */
+function disc(p,m) { return m>p ? Math.round((m-p)/m*100) : 0; }
+
+/* ---------- Render Categories ---------- */
+function renderCats() {
+  const g = document.getElementById('cats-grid');
+  categories.forEach(c => {
+    const a = document.createElement('a');
+    a.href = '#products';
+    a.className = 'cat-card';
+    a.innerHTML = `
+      <div class="cat-img"><img src="${c.img}" alt="${c.name.replace('<br>',' ')}" loading="lazy" onerror="this.src='https://placehold.co/120x120/e8f5e9/28a745?text=${c.icon}'"></div>
+      <span class="cat-nm">${c.name}</span>`;
+    g.appendChild(a);
+  });
+  const all = document.createElement('a');
+  all.href = '#products'; all.className = 'cat-card cat-all';
+  all.innerHTML = `<div class="cat-ico-big"><i class="fas fa-th"></i></div><span class="cat-nm">View All</span>`;
+  g.appendChild(all);
+}
+
+/* ---------- Render Products ---------- */
+function renderProds() {
+  const g = document.getElementById('prod-grid');
+  products.forEach(p => {
+    const d = disc(p.price, p.mrp);
+    const card = document.createElement('div');
+    card.className = 'pc';
+    card.innerHTML = `
+      ${p.badge ? `<span class="pc-badge">${p.badge}</span>` : ''}
+      ${d > 0  ? `<span class="pc-disc">${d}% OFF</span>` : ''}
+      <div class="pc-img-w">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/300x280/e8f5e9/28a745?text=Product'">
+      </div>
+      <div class="pc-info">
+        <span class="pc-name">${p.name}</span>
+        <span class="pc-unit">${p.unit}</span>
+        <div class="pc-stars">${stars(p.rat)}<span class="pc-rev">(${p.rev})</span></div>
+        <div class="pc-pr">
+          <span class="pc-p">₹${p.price}</span>
+          ${p.mrp>p.price?`<span class="pc-mrp">₹${p.mrp}</span>`:''}
+        </div>
+        <button class="pc-add" onclick="addToCart(${p.id},this)">
+          <i class="fas fa-shopping-cart"></i> Add to Cart
+        </button>
+      </div>`;
+    g.appendChild(card);
+  });
+}
+
+/* ---------- Scroll Animations ---------- */
+function initAnim() {
+  const els = document.querySelectorAll('.anim');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+}
+
+/* ---------- Sticky Header ---------- */
+window.addEventListener('scroll', () => {
+  document.getElementById('hdr').classList.toggle('scrolled', scrollY > 60);
+  // Active nav
+  const secs = ['home','categories','offers','products','about','contact'];
+  let cur = 'home';
+  secs.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && scrollY >= el.offsetTop - 140) cur = id;
+  });
+  document.querySelectorAll('.nl').forEach(l => {
+    const href = l.getAttribute('href').replace('#','');
+    l.classList.toggle('active', href === cur ||
+      (href==='products' && cur==='categories') ||
+      (href==='products' && cur==='offers'));
+  });
+});
+
+/* ---------- Mobile Menu ---------- */
+document.getElementById('ham').addEventListener('click', () => {
+  document.getElementById('nav-menu').classList.toggle('open');
+});
+document.querySelectorAll('.nl').forEach(l => l.addEventListener('click', () => {
+  document.getElementById('nav-menu').classList.remove('open');
+}));
+
+/* ---------- Search ---------- */
+function handleSearch(e) {
+  e.preventDefault();
+  const q = document.getElementById('srch-inp').value.trim();
+  if (q) {
+    document.getElementById('products').scrollIntoView({behavior:'smooth'});
+    document.getElementById('srch-inp').value = '';
+  }
+}
+
+/* ---------- Forms ---------- */
+function handleNL(e) {
+  e.preventDefault();
+  const btn = document.getElementById('nl-btn');
+  btn.innerHTML = '✓ Subscribed! Thank you'; btn.style.background = '#155724';
+}
+
+function handleContact(e) {
+  e.preventDefault();
+  const btn = document.getElementById('cf-submit');
+  btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+  btn.style.background = '#155724'; btn.disabled = true;
+  setTimeout(()=>{ btn.innerHTML='<i class="fas fa-paper-plane"></i> Send Message'; btn.style.background=''; btn.disabled=false; e.target.reset(); }, 3500);
+}
+
+/* ---------- Counter animation ---------- */
+function countUp(el, target, suffix='', duration=1800) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = (target >= 1000 ? (start/1000).toFixed(1)+'K' : Math.round(start)) + suffix;
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+
+function initCounters() {
+  const io = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      countUp(document.getElementById('stat1'), 12000, '+');
+      countUp(document.getElementById('stat2'), 500, '+');
+      countUp(document.getElementById('stat3'), 15, '+');
+      countUp(document.getElementById('stat4'), 800, '+');
+      io.disconnect();
+    }
+  }, {threshold:.5});
+  io.observe(document.querySelector('.stats-bar'));
+}
+
+/* ---------- Init ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  renderCats();
+  renderProds();
+  initAnim();
+  initCounters();
+  saveCart();
+});
+</script>
+</body>
+</html>
